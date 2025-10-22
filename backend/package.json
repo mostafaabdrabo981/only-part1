@@ -1,0 +1,47 @@
+{
+  "name": "onlypart-backend",
+  "version": "1.0.0",
+  "description": "Backend API for OnlyPart e-commerce platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js",
+    "test": "jest --runInBand",
+    "integration-test": "node test/integrationTest.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "mongodb",
+    "express",
+    "nodejs"
+  ],
+  "author": "OnlyPart Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.4.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^6.7.0",
+    "express-validator": "^6.15.0",
+    "express-winston": "^4.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.18.0",
+    "mongoose": "^8.0.3",
+    "uuid": "^9.0.0",
+    "winston": "^3.8.2",
+    "redis": "^4.6.7"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  }
+}

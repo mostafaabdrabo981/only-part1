@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات - OnlyPart</title>
+  <link rel="stylesheet" href="../../productsclient.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/all.min.css" />
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="container">
+    <div class="filters-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن المنتجات..." />
+        <i class="fa-solid fa-search"></i>
+      </div>
+      
+      <div class="filters">
+        <select id="categoryFilter">
+          <option value="">جميع التصنيفات</option>
+          <option value="auto-parts">قطع غيار السيارات</option>
+          <option value="electronics">الإلكترونيات</option>
+          <option value="clothing">الملابس</option>
+          <option value="home">المنزل والحديقة</option>
+        </select>
+
+        <div class="price-filter">
+          <input type="number" id="priceMin" placeholder="السعر من" />
+          <input type="number" id="priceMax" placeholder="السعر إلى" />
+        </div>
+
+        <select id="sortPrice">
+          <option value="">ترتيب حسب السعر</option>
+          <option value="low-to-high">من الأقل إلى الأعلى</option>
+          <option value="high-to-low">من الأعلى إلى الأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="products_section">
+      <div id="products"></div>
+    </section>
+  </div>
+
+  <!-- Notification container -->
+  <div id="notification-container" class="notification-container"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../dist/bundle.js"></script>
+  <script type="module">
+    import { ProductGrid } from '../../src/components/ProductGrid.js';
+    import { NavigationService } from '../../src/services/NavigationService.js';
+
+    // Initialize navigation
+    const navigationService = new NavigationService();
+    navigationService.loadNavigation();
+
+    // Initialize product grid
+    const productGrid = new ProductGrid('products');
+
+    // Refresh products every 30 seconds
+    setInterval(() => {
+      productGrid.refresh();
+    }, 30000);
+  </script>
+</body>
+</html> 

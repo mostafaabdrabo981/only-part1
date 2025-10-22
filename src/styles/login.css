@@ -1,0 +1,124 @@
+/* =============================
+   Login Page Stylesheet
+   Clean + Modern Colors + Fixed Background
+   ============================= */
+
+/* ألوان أساسية */
+:root {
+    --primary: #FF6B35;    /* برتقالي */
+    --primary-hover: #ff834f;
+    --bg-overlay: rgba(0, 0, 0, 0.7);
+    --text-light: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --border-color: #ccc;
+}
+
+/* أزرار */
+button {
+    padding: 0.7rem 2.5rem;
+    border: none;
+    font-size: 1.1rem;
+    margin: 0.7rem;
+    border-radius: 15px;
+    background-color: var(--primary);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover,
+button:active {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* هيكل الصفحة */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+/* خلفية ثابتة */
+body.login-body {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* الخلفية الثابتة */
+body.login-body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('./loginbg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* حاوية تسجيل الدخول */
+.login_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-overlay);
+    padding: 3rem 2.5rem;
+    border-radius: 18px;
+    margin: auto;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.login_container h1 {
+    font-size: 2.2rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.login_container h5 {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+/* الحقول */
+label {
+    font-size: 1.1rem; 
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.form_group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: var(--input-bg);
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+/* نصوص */
+.login_container p {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+}
